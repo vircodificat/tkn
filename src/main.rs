@@ -114,8 +114,15 @@ fn main() {
     });
 
     let input_unit = &args[2];
+    // Normalize: try the input as-is, then with a trailing 's' stripped or added,
+    // so that singular forms like "page" / "paragraph" match their plural names.
     let src = UNITS.iter()
-        .find(|u| u.name == input_unit)
+        .find(|u| {
+            let s = input_unit.as_str();
+            u.name == s
+                || u.name == format!("{}s", s)
+                || (s.ends_with('s') && u.name == &s[..s.len() - 1])
+        })
         .unwrap_or_else(|| {
             eprintln!("Unknown unit: {}", input_unit);
             std::process::exit(1);
