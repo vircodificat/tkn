@@ -1,13 +1,13 @@
 # Token Counter
 
 ```console
-$ tkn 300 tokens
-unit       low     avg     high
----------- ------ ------- -------
-tokens     300     300     300
-words      180     225     270
-bytes      720    1125    1800
-sentences    9      15      27
-paragraphs   1.80    3       5.40
-pages        0.26    0.45    0.90
+$ tkn 3 paragraphs
+unit          low     avg    high
+----------    ---    ----    ----
+tokens        167     300     500
+words         150     225     300
+bytes         600    1125    2000
+sentences       8      15      30
+paragraphs      3       3       3
+pages         1/4     1/2       1
 ```
